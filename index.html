@@ -2,116 +2,18 @@
 <html>
 <head>
   <title>MJ Voice Assistant</title>
+  <link rel="stylesheet" href="style.css">
 
-  <style>
-    body{
-      background:#0f172a;
-      color:white;
-      display:flex;
-      justify-content:center;
-      align-items:center;
-      height:100vh;
-      flex-direction:column;
-      font-family:Arial;
-    }
-
-    button{
-      padding:15px 30px;
-      font-size:20px;
-      border:none;
-      border-radius:15px;
-      background:#06b6d4;
-      color:white;
-      cursor:pointer;
-    }
-
-    h1{
-      margin-top:20px;
-      font-size:22px;
-    }
-
-    .box{
-      text-align:center;
-    }
-  </style>
 </head>
 
-<body>
+<body onload="start()">
 
 <div class="box">
   <button onclick="start()">🎤 Talk To MJ</button>
-  <h1 id="text">Say something...</h1>
+  <h1  id="text">MJ is listening... 🎤</h1>
 </div>
 
-<script>
 
-// 🔊 Speak function
-function speak(text){
-  let speech = new SpeechSynthesisUtterance();
-  speech.text = text;
-  speech.lang = "en-US";
-  window.speechSynthesis.speak(speech);
-}
-
-// 🎤 Start listening
-function start(){
-
-  let recognition = new webkitSpeechRecognition();
-  recognition.lang = "en-US";
-
-  recognition.onresult = function(event){
-
-    let command = event.results[0][0].transcript;
-    document.getElementById("text").innerHTML = command;
-
-    command = command.toLowerCase();
-
-    // 👋 Greetings
-    if(command.includes("hello") || command.includes("hi")){
-      speak("Hello, I am MJ assistant");
-    }
-
-    // ▶ YouTube
-    else if(command.includes("open youtube")){
-      speak("Opening YouTube");
-      window.open("https://youtube.com");
-    }
-
-    // 🔍 Google
-    else if(command.includes("open google")){
-      speak("Opening Google");
-      window.open("https://google.com");
-    }
-
-    // 🕒 Time
-    else if(command.includes("time")){
-      let time = new Date().toLocaleTimeString();
-      speak("Current time is " + time);
-    }
-
-    // 📘 Facebook
-    else if(command.includes("open facebook")){
-      speak("Opening Facebook");
-      window.open("https://facebook.com");
-    }
-
-    // 🎵 Music
-    else if(command.includes("play music")){
-      speak("Playing music on YouTube");
-      window.open("https://youtube.com/results?search_query=music");
-    }
-
-    // 🤷 Unknown command
-    else{
-      speak("Sorry, I did not understand that");
-    }
-
-  }
-
-  recognition.start();
-}
-
-</script>
-
+<script src="script.js"></script>
 </body>
 </html>
